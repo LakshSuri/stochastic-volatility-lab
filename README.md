@@ -22,7 +22,23 @@ result = simulate_heston(HestonParameters(), paths=1000, steps=252, seed=42)
 print(result.prices[:, -1].mean())
 ```
 
-Rates and dividend yields in the simulation API are decimals. Returned variance is nonnegative; the raw Euler variance state may become negative and is retained internally. Full truncation is an approximation with discretization bias. Option pricing, calibration and a research interface are not yet implemented.
+Rates and dividend yields in the simulation API are decimals. Returned variance is nonnegative; the raw Euler variance state may become negative and is retained internally. Full truncation is an approximation with discretization bias.
+
+## Quadratic-exponential simulation
+
+The second simulation engine uses Andersen's quadratic-exponential variance approximation with a martingale-corrected log-price update (QE-M). It matches the first two conditional CIR variance moments, selecting a quadratic Gaussian or exponential-mixture approximation using a threshold of 1.5. The price update corrects the one-step conditional expected growth when the required exponential moment exists. This is not exact Heston sampling and does not guarantee unbiased option prices. A missing exponential moment raises a validation error; use a finer time grid or a supported parameter regime. With zero vol-of-vol, the deterministic integrated variance is used instead.
+
+```python
+from heston import HestonParameters
+from quadratic_exponential import simulate_heston_qe
+
+result = simulate_heston_qe(HestonParameters(), paths=1000, steps=252, seed=42)
+print(result.prices[:, -1].mean())
+```
+
+Reference: Leif Andersen, “Simple and efficient simulation of the Heston stochastic volatility model,” Journal of Computational Finance, 11(3), 2008, pp. 1–42.
+
+Option pricing, calibration and a research interface are not yet implemented.
 
 ## Run the tests
 
