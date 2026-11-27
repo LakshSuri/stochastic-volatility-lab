@@ -38,7 +38,18 @@ print(result.prices[:, -1].mean())
 
 Reference: Leif Andersen, “Simple and efficient simulation of the Heston stochastic volatility model,” Journal of Computational Finance, 11(3), 2008, pp. 1–42.
 
-Option pricing, calibration and a research interface are not yet implemented.
+## Heston characteristic function
+
+The scalar `heston_characteristic` function evaluates the risk-neutral terminal log-price characteristic function at real frequencies and at complex frequencies in the first-moment pricing strip. The implementation uses a decaying-exponential Riccati representation, rationalization near zero vol-of-vol, and exact deterministic variance and first-moment limits. It has been compared with independent numerical Riccati integration across selected parameter regimes; this is not exhaustive validation over all possible inputs.
+
+```python
+from heston import HestonParameters
+from characteristic import heston_characteristic
+
+print(heston_characteristic(2.0, HestonParameters()))
+```
+
+Rates and dividend yields use annual decimal units. This module supplies the transform for later Fourier integration; option pricing, calibration and a research interface are not yet implemented.
 
 ## Run the tests
 
