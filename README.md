@@ -8,11 +8,26 @@ A research project investigating stochastic variance dynamics and numerical meth
 - Exact conditional mean and variance of the Cox–Ingersoll–Ross variance process.
 - Tests for initial conditions, mean reversion, limiting cases and invalid parameters.
 
-The project is in its mathematical foundation stage. Simulation, option pricing, calibration and a research interface are not implemented yet.
+## Simulation engine
+
+- Vectorized full-truncation Euler simulation using log asset prices and correlated Brownian shocks.
+- Reproducible random seeds, explicit input validation and bounded path storage.
+- Tests against analytical variance moments and the constant-variance limit.
+
+```python
+from heston import HestonParameters
+from simulation import simulate_heston
+
+result = simulate_heston(HestonParameters(), paths=1000, steps=252, seed=42)
+print(result.prices[:, -1].mean())
+```
+
+Rates and dividend yields in the simulation API are decimals. Returned variance is nonnegative; the raw Euler variance state may become negative and is retained internally. Full truncation is an approximation with discretization bias. Option pricing, calibration and a research interface are not yet implemented.
 
 ## Run the tests
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 -m unittest discover -s tests -v
 ```
 
