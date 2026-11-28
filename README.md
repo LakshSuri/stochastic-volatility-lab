@@ -2,7 +2,54 @@
 
 A research project investigating stochastic variance dynamics and numerical methods for the Heston model. Established 2026.
 
-## Current scope
+**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Technical report](research/technical_report.md) · [Releases](https://github.com/LakshSuri/stochastic-volatility-lab/releases)**
+
+[![Continuous integration](https://github.com/LakshSuri/stochastic-volatility-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/LakshSuri/stochastic-volatility-lab/actions/workflows/ci.yml)
+
+## Overview
+
+| Component | Implemented scope |
+|---|---|
+| Simulation | Full-truncation Euler and QE-M |
+| European option valuation | Fourier integration and Monte Carlo |
+| Volatility analysis | Black–Scholes inversion and strike/maturity grids |
+| Calibration | Bounded fitting of selected Heston parameters |
+| Recorded experiments | 128 payoff observations, 16 summary groups, 21 surface nodes, 2 calibration cases |
+| Research documentation | Technical report, five CSV datasets, JSON manifest and four SVG figures |
+| Application | Seven Streamlit workspaces |
+| Automated validation | 141 test cases, including two Streamlit smoke tests |
+
+Counts describe the recorded design and test suite, not a guarantee of successful execution in every environment. Call and put observations are paired. The project was developed with AI assistance.
+
+## Installation and interactive application
+
+From a local clone, use Python 3.14:
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python -m unittest discover -s tests -v
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+The seven workspaces cover overview, variance dynamics, Fourier pricing, Monte Carlo comparison, volatility surfaces, synthetic calibration and the research library. All inputs are hypothetical; the interactive calibration demo fits initial variance and correlation only. The existing mathematical modules supply the calculations. Run the analysis after changing inputs; stale results are not presented as current.
+
+## Project architecture
+
+| Module | Responsibility |
+|---|---|
+| heston.py | Parameters and exact variance moments |
+| simulation.py, quadratic_exponential.py | Numerical simulation |
+| characteristic.py, pricing.py | Characteristic function and Fourier valuation |
+| monte_carlo.py | Sampling estimators and comparison diagnostics |
+| implied_volatility.py, volatility_surface.py | Inversion and grid generation |
+| calibration.py | Bounded least-squares fitting |
+| experiments.py, research_report.py | Reproducible experiments and reporting |
+| app.py, dashboard.py, static/ | Interactive presentation and assets |
+
+## Mathematical foundations
 
 - Validated Heston model parameters and Feller condition diagnostic.
 - Exact conditional mean and variance of the Cox–Ingersoll–Ross variance process.
@@ -49,7 +96,7 @@ from characteristic import heston_characteristic
 print(heston_characteristic(2.0, HestonParameters()))
 ```
 
-Rates and dividend yields use annual decimal units. This module supplies the transform for Fourier integration. Calibration and a research interface are not yet implemented.
+Rates and dividend yields use annual decimal units. This module supplies the transform for Fourier integration. The pricing, calibration and research interface described below use this transform.
 
 ## Semi-analytical European option pricing
 
@@ -142,7 +189,7 @@ In one noiseless nine-quote experiment, all five parameters were recovered to ap
 Run the benchmark suite after installing the requirements:
 
 ```bash
-python experiments.py --output results/data --repetitions 8 --seed 2026
+python experiments.py --output results/reproduction --repetitions 8 --seed 2026
 ```
 
 The runner refuses to overwrite a nonempty output directory. It produces five CSV datasets and a JSON manifest with the seed, versions, model assumptions and simulation settings. The default factorial design uses Euler and QE-M, 2,000 and 8,000 paths, 16 and 64 time steps, and eight independent replications per setting. Both paired payoffs are recorded, yielding 128 option-estimate rows and 16 summary groups. RMSE combines sampling variability and discretization bias; reported confidence intervals account only for approximate sampling uncertainty. Eight replications are too few to establish reliable coverage rates or scheme rankings.
@@ -172,3 +219,9 @@ python3 -m unittest discover -s tests -v
 - Cox, J. C., Ingersoll, J. E., and Ross, S. A. (1985). A Theory of the Term Structure of Interest Rates. *Econometrica*, 53(2), 385–407.
 
 Educational research only; no live market data or trading functionality.
+
+## Engineering and license
+
+The CI workflow installs the pinned direct dependencies, checks imports and dependency compatibility, compiles the Python modules, runs the full unittest suite and regenerates figures and the report in temporary storage. CodeQL configuration and weekly Dependabot update configuration are included; their successful operation depends on GitHub repository settings and workflow results. See [SECURITY.md](SECURITY.md) for vulnerability reporting. Source code is under the [MIT License](LICENSE); the bundled Barlow Condensed font has its own [license](static/barlow-condensed-LICENSE.txt).
+
+Before external use, review the code, reproduce the results and understand the methodological limitations. This is not a production pricing or trading system.
