@@ -53,7 +53,7 @@ with st.sidebar:
     st.markdown(f'[Technical Report]({REPOSITORY}/blob/main/research/technical_report.md)')
     st.markdown(f'[Release History]({REPOSITORY}/releases)')
     st.divider()
-    st.caption('Laksh Suri · Established 2026 · AI-assisted development')
+    st.caption('Laksh Suri · Established 2026')
 
 
 def hero(n,title,desc):
@@ -194,4 +194,4 @@ else:
 st.divider()
 st.caption('Stochastic Volatility Laboratory | Educational and computational research')
 st.markdown(f'[Coding Journey]({PORTFOLIO}) · [Source code]({REPOSITORY}) · [Technical report]({REPOSITORY}/blob/main/research/technical_report.md)')
-st.caption('Laksh Suri · Established 2026 · AI-assisted development. Hypothetical inputs only; no market data, trading functionality or investment recommendations.')
+st.caption('Laksh Suri · Established 2026. Hypothetical inputs only; no market data, trading functionality or investment recommendations.')

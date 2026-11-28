@@ -19,7 +19,7 @@ A research project investigating stochastic variance dynamics and numerical meth
 | Application | Seven Streamlit workspaces |
 | Automated validation | 141 test cases, including two Streamlit smoke tests |
 
-Counts describe the recorded design and test suite, not a guarantee of successful execution in every environment. Call and put observations are paired. The project was developed with AI assistance.
+Counts describe the recorded design and test suite, not a guarantee of successful execution in every environment. Call and put observations are paired.
 
 ## Installation and interactive application
 
@@ -204,7 +204,7 @@ The [technical research report](research/technical_report.md) documents the math
 python research_report.py --data results/data
 ```
 
-This regenerates the report and figures without rerunning simulations. Review the report and reproduce the results before presenting them externally. The project was developed with AI assistance.
+This regenerates the report and figures without rerunning simulations. Review the report and reproduce the results before presenting them externally.
 
 ## Run the tests
 
