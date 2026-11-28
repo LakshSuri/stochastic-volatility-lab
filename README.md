@@ -105,6 +105,22 @@ print(result.volatility, result.residual, result.bracket)
 
 Tests cover known Black–Scholes values, 54 round-trip combinations, parity, expiry and no-arbitrage limits, search failures, deterministic variance limits and selected Heston benchmarks. All inputs remain hypothetical; no market data or trading functionality is introduced.
 
+## Implied volatility surface generation
+
+`generate_surface` evaluates a Cartesian product of strictly increasing positive strike and maturity axes (up to 400 nodes), using the Heston Fourier engine and out-of-the-money Black–Scholes inversion. Each node retains its annual decimal volatility, total variance `sigma^2 T`, log-forward moneyness `log(K/F)`, selected option price, numerical error indicator, inversion residual and evaluation count. The returned volatility grid has maturity rows and strike columns. Constant rates and dividend yields are annual decimals.
+
+```python
+from pathlib import Path
+from heston import HestonParameters
+from volatility_surface import generate_surface
+
+surface = generate_surface(HestonParameters(), [85, 100, 115], [.5, 1, 2])
+print(surface.volatility_grid)
+Path("surface.csv").write_text(surface.to_csv(), encoding="utf-8")
+```
+
+The default `on_error="raise"` aborts on a failed pricing or inversion node. Use `on_error="record"` to retain failed nodes with missing implied volatility and an explanatory message. Invalid inputs still raise errors. CSV export includes model parameters and financial inputs on every row for reproducibility. The grid is not interpolated or independently certified arbitrage-free; a small inversion residual does not guarantee accurate implied volatility when vega is low. Extreme or short-dated contracts may be unresolved. Tests cover deterministic variance, stochastic skew, scalar agreement, repricing, grid orientation, CSV export and failure handling. All calculations use hypothetical inputs.
+
 ## Run the tests
 
 ```bash
