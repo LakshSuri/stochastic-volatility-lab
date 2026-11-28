@@ -137,6 +137,18 @@ print(result.parameters, result.rmse, result.success)
 
 In one noiseless nine-quote experiment, all five parameters were recovered to approximately six decimal places; initial price RMSE was 0.505647 and fitted RMSE was about 7.55e-9 (37 residual-vector evaluations, Python 3.13, NumPy 2.3.5, SciPy 1.17.0). Exact results may vary across numerical-library versions. This is an in-sample recovery experiment using the same pricing engine for generation and fitting, not independent pricing validation. Optimizer termination does not imply a global optimum or unique parameters. Sparse, noisy or poorly distributed quotes can produce weak identification, and the empirical Fourier error indicator limits meaningful calibration precision. No market data or trading functionality is provided. Tests cover selected-parameter recovery, quote validation, fixed parameters, weighted residuals, numerical failures, bounds and evaluation budgets.
 
+## Reproducible numerical experiments
+
+Run the benchmark suite after installing the requirements:
+
+```bash
+python experiments.py --output results/data --repetitions 8 --seed 2026
+```
+
+The runner refuses to overwrite a nonempty output directory. It produces five CSV datasets and a JSON manifest with the seed, versions, model assumptions and simulation settings. The default factorial design uses Euler and QE-M, 2,000 and 8,000 paths, 16 and 64 time steps, and eight independent replications per setting. Both paired payoffs are recorded, yielding 128 option-estimate rows and 16 summary groups. RMSE combines sampling variability and discretization bias; reported confidence intervals account only for approximate sampling uncertainty. Eight replications are too few to establish reliable coverage rates or scheme rankings.
+
+A 21-node implied-volatility grid spans strikes 85 to 115 and maturities 0.5, 1 and 2 years. The calibration study fits initial variance and correlation to six synthetic training quotes, comparing clean quotes with additive Gaussian price noise (standard deviation 0.05); three disjoint 1.5-year quotes serve as a clean held-out set. Other parameters remain fixed. Invalid noisy quotes are rejected rather than clipped. This is a controlled same-model experiment, not real-market predictive validation. Results depend on the seed, numerical settings and library versions. The separate manifest records the assumptions; it does not certify numerical accuracy.
+
 ## Run the tests
 
 ```bash

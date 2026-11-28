@@ -1,0 +1,3 @@
+case,noise_sd,train_quotes,holdout_quotes,initial_rmse,train_rmse,holdout_rmse,true_v0,true_rho,fitted_v0,fitted_rho,evaluations,success,message
+clean,0.0,6,3,0.3575304592420528,7.82673597322195e-09,5.932689083310763e-09,0.05,-0.6,0.050000000036597825,-0.5999999883411434,13,True,`gtol` termination condition is satisfied.
+noisy,0.05,6,3,0.35026643358378323,0.04037186953648415,0.025465108861568622,0.05,-0.6,0.05019051038247128,-0.6563374005643826,13,True,`gtol` termination condition is satisfied.

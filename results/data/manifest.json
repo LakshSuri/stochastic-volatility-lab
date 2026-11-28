@@ -1,0 +1,37 @@
+{
+  "seed": 2026,
+  "repetitions": 8,
+  "python": "3.14.6",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "spot": 100.0,
+  "rate": 0.05,
+  "dividend": 0.0,
+  "simulation_parameters": {
+    "v0": 0.04,
+    "kappa": 2.0,
+    "theta": 0.04,
+    "xi": 0.3,
+    "rho": -0.7
+  },
+  "calibration_truth": {
+    "v0": 0.05,
+    "kappa": 2.0,
+    "theta": 0.04,
+    "xi": 0.3,
+    "rho": -0.6
+  },
+  "strike": 100.0,
+  "maturity": 1.0,
+  "confidence": 0.95,
+  "path_budgets": [
+    2000,
+    8000
+  ],
+  "time_steps": [
+    16,
+    64
+  ],
+  "batch_size": 2048,
+  "notes": "Hypothetical data. Sampling intervals exclude discretization and quadrature error. Calibration uses the same model to generate and fit quotes."
+}
