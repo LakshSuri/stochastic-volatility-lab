@@ -121,6 +121,22 @@ Path("surface.csv").write_text(surface.to_csv(), encoding="utf-8")
 
 The default `on_error="raise"` aborts on a failed pricing or inversion node. Use `on_error="record"` to retain failed nodes with missing implied volatility and an explanatory message. Invalid inputs still raise errors. CSV export includes model parameters and financial inputs on every row for reproducibility. The grid is not interpolated or independently certified arbitrage-free; a small inversion residual does not guarantee accurate implied volatility when vega is low. Extreme or short-dated contracts may be unresolved. Tests cover deterministic variance, stochastic skew, scalar agreement, repricing, grid orientation, CSV export and failure handling. All calculations use hypothetical inputs.
 
+## Bounded Heston parameter calibration
+
+`calibrate_heston` fits selected Heston parameters to hypothetical European option prices using SciPy's bounded trust-region reflective least-squares solver. The objective is the sum of squared price residuals weighted by quote weights and normalized by squared spot. Parameters are rescaled to a unit box for optimization. Unselected parameters remain fixed; the Feller condition remains diagnostic rather than a hard constraint. Default bounds are numerical search choices, not universal financial restrictions. The evaluation budget includes finite-difference objective calls, not merely optimizer iterations. Budget exhaustion returns the best evaluated candidate with `success=False`; unresolved trial prices raise an explicit error.
+
+```python
+from heston import HestonParameters
+from calibration import synthetic_quotes, calibrate_heston
+
+truth = HestonParameters(v0=.05, kappa=1.6, theta=.045, xi=.35, rho=-.6)
+quotes = synthetic_quotes(truth, [85, 100, 115], [.5, 1, 2])
+result = calibrate_heston(quotes, HestonParameters(), max_evaluations=120)
+print(result.parameters, result.rmse, result.success)
+```
+
+In one noiseless nine-quote experiment, all five parameters were recovered to approximately six decimal places; initial price RMSE was 0.505647 and fitted RMSE was about 7.55e-9 (37 residual-vector evaluations, Python 3.13, NumPy 2.3.5, SciPy 1.17.0). Exact results may vary across numerical-library versions. This is an in-sample recovery experiment using the same pricing engine for generation and fitting, not independent pricing validation. Optimizer termination does not imply a global optimum or unique parameters. Sparse, noisy or poorly distributed quotes can produce weak identification, and the empirical Fourier error indicator limits meaningful calibration precision. No market data or trading functionality is provided. Tests cover selected-parameter recovery, quote validation, fixed parameters, weighted residuals, numerical failures, bounds and evaluation budgets.
+
 ## Run the tests
 
 ```bash
