@@ -72,6 +72,23 @@ print(heston_price(HestonParameters(), kind="put"))
 
 For the default Heston parameters, the call is approximately 10.3942185652 and the put is 5.5171610152. Four selected stochastic-volatility benchmarks were cross-checked against the separate P1/P2 probability-integral representation using adaptive quadrature; the tests also cover the Black–Scholes limit, deterministic mean reversion, put-call parity, price bounds, strike monotonicity and convexity, and convergence failures. These checks do not establish correctness across every possible parameter combination. No market prices or trading recommendations are provided.
 
+## Monte Carlo European option valuation
+
+The `monte_carlo_prices` routine estimates discounted European call and put payoffs from shared terminal Heston paths. It supports full-truncation Euler (`scheme="euler"`) and martingale-corrected quadratic-exponential (`scheme="qe"`, the default). Independent batches use child seeds generated from NumPy's `SeedSequence`. Batch storage and total simulation work are bounded; changing batch size changes the random stream. Reproducibility requires matching settings and numerical-library versions.
+
+For each payoff, the estimator reports the sample mean, sample standard deviation divided by the square root of the path count, and a two-sided normal-approximation confidence interval. The discounted underlying mean and its deviation from the theoretical discounted spot provide a martingale and paired put-call parity diagnostic. Intervals are not clipped to price bounds. Zero sampled variance can occur for rare-event payoffs and is not evidence that the true sampling uncertainty vanishes.
+
+```python
+from heston import HestonParameters
+from monte_carlo import compare_to_fourier
+
+result = compare_to_fourier(HestonParameters(), paths=20_000, steps=128, seed=42)
+print(result.monte_carlo.call)
+print(result.reference.call, result.call_error, result.call_z)
+```
+
+The comparison reports signed deviations from the semi-analytical Fourier result and deviations divided by estimated sampling standard errors (undefined when the standard error is zero). Sampling intervals do not account for time-discretization bias or Fourier quadrature error. Tests cover deterministic payoffs, discounting, expiry, reproducibility, batching, parity, interval construction, selected reference comparisons and invalid inputs. This is an educational model-validation tool rather than a market pricing or trading service.
+
 ## Run the tests
 
 ```bash
