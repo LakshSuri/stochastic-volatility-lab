@@ -149,6 +149,16 @@ The runner refuses to overwrite a nonempty output directory. It produces five CS
 
 A 21-node implied-volatility grid spans strikes 85 to 115 and maturities 0.5, 1 and 2 years. The calibration study fits initial variance and correlation to six synthetic training quotes, comparing clean quotes with additive Gaussian price noise (standard deviation 0.05); three disjoint 1.5-year quotes serve as a clean held-out set. Other parameters remain fixed. Invalid noisy quotes are rejected rather than clipped. This is a controlled same-model experiment, not real-market predictive validation. Results depend on the seed, numerical settings and library versions. The separate manifest records the assumptions; it does not certify numerical accuracy.
 
+## Technical research report and scientific figures
+
+The [technical research report](research/technical_report.md) documents the mathematical framework, numerical experiment design, simulation results, implied volatility geometry, calibration sensitivity and limitations. Four vector figures are generated from the recorded CSV files rather than hard-coded values. The generator reconciles the simulation summaries and calibration residuals with the detailed observations, validates the surface grid, and records input SHA-256 hashes. It does not certify model correctness or market applicability.
+
+```bash
+python research_report.py --data results/data
+```
+
+This regenerates the report and figures without rerunning simulations. Review the report and reproduce the results before presenting them externally. The project was developed with AI assistance.
+
 ## Run the tests
 
 ```bash
