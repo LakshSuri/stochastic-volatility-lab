@@ -49,7 +49,28 @@ from characteristic import heston_characteristic
 print(heston_characteristic(2.0, HestonParameters()))
 ```
 
-Rates and dividend yields use annual decimal units. This module supplies the transform for later Fourier integration; option pricing, calibration and a research interface are not yet implemented.
+Rates and dividend yields use annual decimal units. This module supplies the transform for Fourier integration. Calibration and a research interface are not yet implemented.
+
+## Semi-analytical European option pricing
+
+`heston_prices` evaluates European call and put prices using a half-shifted Fourier integral of the normalized terminal log-forward price. With discounted spot `A = S exp(-qT)`, discounted strike `B = K exp(-rT)` and `m = log(B/A)`, the common integral is
+
+`I = integral_0^infinity Re[exp(-i u m) phi(u - i/2)] / (u^2 + 1/4) du`,
+
+where `phi` is the characteristic function of `log(S_T/F)`. The call and put values are `A - sqrt(A B) I/pi` and `B - sqrt(A B) I/pi`. The implementation computes the out-of-the-money value first, then recovers the other via put-call parity.
+
+Composite Gauss–Legendre quadrature uses successive frequency-cutoff blocks and compares 16-point and 32-point quadrature. The reported error indicator measures empirical convergence, not a rigorous error bound. The routine rejects unsupported numerical regimes and unmet convergence tolerances; extreme strikes, very short maturities and slowly decaying transforms can require a larger cutoff or different method. Expiry and zero vol-of-vol use analytical limits without quadrature.
+
+```python
+from heston import HestonParameters
+from pricing import heston_prices, heston_price
+
+result = heston_prices(HestonParameters(), spot=100, strike=100, maturity=1, rate=.05)
+print(result.call, result.put, result.estimated_error)
+print(heston_price(HestonParameters(), kind="put"))
+```
+
+For the default Heston parameters, the call is approximately 10.3942185652 and the put is 5.5171610152. Four selected stochastic-volatility benchmarks were cross-checked against the separate P1/P2 probability-integral representation using adaptive quadrature; the tests also cover the Black–Scholes limit, deterministic mean reversion, put-call parity, price bounds, strike monotonicity and convexity, and convergence failures. These checks do not establish correctness across every possible parameter combination. No market prices or trading recommendations are provided.
 
 ## Run the tests
 
