@@ -21,10 +21,15 @@ PAGES=('Overview','Variance Dynamics','Fourier Pricing','Monte Carlo Comparison'
 with st.sidebar:
     st.markdown("""
     <div style="display:flex;align-items:center;gap:12px;">
-      <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="40" height="40" rx="5" fill="#3C2C21"/>
-        <path d="M8 8 V32 H33" fill="none" stroke="#B49E89" stroke-width="1"/>
-        <path d="M8 26 C12 8 17 33 22 18 S30 9 34 17" fill="none" stroke="#FF925F" stroke-width="2.3"/>
+      <svg width="40" height="40" viewBox="0 0 40 40"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <rect width="40" height="40" rx="5" fill="#30283F"/>
+        <ellipse cx="20" cy="20" rx="15" ry="9" transform="rotate(-34 20 20)"
+                 fill="none" stroke="#9B87CC" stroke-width="1" stroke-dasharray="2 3"/>
+        <path d="M28 15 H19 C14 15 12 19 12 23 C12 28 16 30 20 28 C24 26 25 21 22 18 L20 15"
+              fill="none" stroke="#C8B2FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="31.5" cy="10.5" r="2.5" fill="#C8B2FF"/>
+        <circle cx="8" cy="29.5" r="1.7" fill="#9B87CC"/>
       </svg>
       <div><div class="laboratory-wordmark">VOLATILITY LAB</div>
       <div class="laboratory-subtitle">Computational Research</div></div>
