@@ -89,6 +89,22 @@ print(result.reference.call, result.call_error, result.call_z)
 
 The comparison reports signed deviations from the semi-analytical Fourier result and deviations divided by estimated sampling standard errors (undefined when the standard error is zero). Sampling intervals do not account for time-discretization bias or Fourier quadrature error. Tests cover deterministic payoffs, discounting, expiry, reproducibility, batching, parity, interval construction, selected reference comparisons and invalid inputs. This is an educational model-validation tool rather than a market pricing or trading service.
 
+## Numerical implied volatility inversion
+
+The `implied_volatility` function solves the Black–Scholes equation for annual decimal volatility using bracket expansion followed by bisection. It evaluates out-of-the-money time value first and checks both the price residual and the final volatility bracket. `black_scholes_price` provides the corresponding European pricing function. Prices at the exact discounted intrinsic bound return zero volatility; prices outside the finite-volatility no-arbitrage interval, unbracketed roots and expired contracts raise errors. The maximum search volatility defaults to 10 (1,000%), not a theoretical model bound.
+
+`heston_implied_volatility` inverts the out-of-the-money Heston Fourier price, rejecting time values not resolved by its empirical quadrature error indicator. The reported inversion residual measures repricing agreement, not the uncertainty in the original Heston price. Near price bounds or with very small vega, implied volatility can be poorly conditioned even when the price residual is tiny. The routine is designed for ordinary finite numerical inputs and is not a specialized extreme-tail inversion algorithm.
+
+```python
+from heston import HestonParameters
+from implied_volatility import heston_implied_volatility
+
+result = heston_implied_volatility(HestonParameters(), strike=100, maturity=1)
+print(result.volatility, result.residual, result.bracket)
+```
+
+Tests cover known Black–Scholes values, 54 round-trip combinations, parity, expiry and no-arbitrage limits, search failures, deterministic variance limits and selected Heston benchmarks. All inputs remain hypothetical; no market data or trading functionality is introduced.
+
 ## Run the tests
 
 ```bash
