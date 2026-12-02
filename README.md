@@ -2,7 +2,7 @@
 
 A research project investigating stochastic variance dynamics and numerical methods for the Heston model. Established 2026.
 
-**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Technical report](research/technical_report.md) · [Releases](https://github.com/LakshSuri/stochastic-volatility-lab/releases)**
+**[Coding Journey — Portfolio Hub](https://lakshsuri.github.io/coding-journey/#projects) · [Live Application](https://stochastic-volatility-lab.streamlit.app/) · [Technical Report](research/technical_report.md) · [Releases](https://github.com/LakshSuri/stochastic-volatility-lab/releases)**
 
 [![Continuous integration](https://github.com/LakshSuri/stochastic-volatility-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/LakshSuri/stochastic-volatility-lab/actions/workflows/ci.yml)
 
