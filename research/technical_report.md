@@ -129,7 +129,7 @@ python experiments.py --output results/reproduction --repetitions 8 --seed 2026
 python research_report.py --data results/data
 ```
 
-The experiment runner refuses a nonempty output directory. Figures and report are regenerated from the supplied dataset, not by rerunning simulation. Compare reproduced data using numerical tolerances; floating-point and library-version differences can occur. The report generator reconciles summary statistics with detailed rows and records source file SHA-256 hashes below. The code and documentation were developed with AI assistance; results should be reviewed and understood by the maintainer before external presentation.
+The experiment runner refuses a nonempty output directory. Figures and report are regenerated from the supplied dataset, not by rerunning simulation. Compare reproduced data using numerical tolerances; floating-point and library-version differences can occur. The report generator reconciles summary statistics with detailed rows and records source file SHA-256 hashes below. Results should be reviewed and understood by the maintainer before external presentation.
 
 | Input file (in `results/data`) | SHA-256 |
 |---|---|

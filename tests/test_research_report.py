@@ -39,7 +39,7 @@ class ReportTests(unittest.TestCase):
     def test_quote_mismatch(self): self.altered('calibration_quotes.csv',lambda r:r[0].update(error='999'))
     def test_report(self):
         report=render_report(self.study)
-        self.assertIn('Only $v_0$ and',report);self.assertIn('AI assistance',report)
+        self.assertIn('Only $v_0$ and',report);self.assertIn('Results should be reviewed and understood by the maintainer before external presentation.',report)
         self.assertIn(str(self.study['manifest']['seed']),report)
         self.assertIn(self.study['hashes']['manifest.json'],report)
     def test_generate(self):
